@@ -69,21 +69,25 @@ export function CompanyMarquee() {
           }}
         >
           <div className="cm-track">
-            {loop.map((c, i) => (
-              <div
-                key={`${c.name}-${i}`}
-                className="cm-item group"
-                title={c.name}
-              >
-                <Image
-                  src={c.src}
-                  alt={c.name}
-                  fill
-                  sizes="(max-width: 640px) 5rem, 12rem"
-                  className="object-contain cm-logo"
-                />
-              </div>
-            ))}
+            {loop.map((c, i) => {
+              const scale = (c as { scale?: number }).scale ?? 1;
+              return (
+                <div
+                  key={`${c.name}-${i}`}
+                  className="cm-item group"
+                  title={c.name}
+                >
+                  <Image
+                    src={c.src}
+                    alt={c.name}
+                    fill
+                    sizes="(max-width: 640px) 5rem, 12rem"
+                    className="object-contain cm-logo"
+                    style={scale !== 1 ? { transform: `scale(${scale})` } : undefined}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

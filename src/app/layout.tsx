@@ -12,6 +12,9 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], dis
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: "Bipin Chaudhary | Full Stack AI Engineer",
   description: "Full Stack AI Engineer building scalable web systems with clean architecture and measurable impact.",
   keywords: ["Full Stack AI Engineer", "React", "Next.js", "TypeScript", "Node.js", "Bipin Chaudhary"],

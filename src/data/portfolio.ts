@@ -4,14 +4,14 @@ export const personalInfo = {
   lastName: "Chaudhary",
   role: "Full Stack AI Engineer",
   tagline: "Building scalable web systems that drive results and turn visitors into customers.",
-  bio: "M.Tech graduate from MNNIT Allahabad with 3+ years in the industry - including 10 months at SAP Labs and 2.5 years as a Full Stack Developer at Nagarro - I like building things that real users actually depend on. Full Stack AI Engineer with 3+ years of experience building scalable web systems across video streaming, enterprise analytics, and cloud-native applications. Improved video startup latency by 40% using HLS-based adaptive streaming, reduced database query latency by 30%, and enhanced UI performance by 20% through Angular rendering strategies. Strong in system design, distributed systems, and AI-powered features.",
+  bio: "M.Tech graduate from MNNIT Allahabad with 4+ years in the industry - including 10 months at SAP Labs and 2.5 years as a Full Stack Developer at Nagarro - I like building things that real users actually depend on. Full Stack AI Engineer with 4+ years of experience building scalable web systems across video streaming, enterprise analytics, and cloud-native applications. Improved video startup latency by 40% using HLS-based adaptive streaming, reduced database query latency by 30%, and enhanced UI performance by 20% through Angular rendering strategies. Strong in system design, distributed systems, and AI-powered features.",
   achievements: [
     "Improved video playback startup time by 40% via serverless HLS adaptive streaming (S3 → Lambda → FFmpeg)",
     "Enhanced frontend performance by 20% TBT reduction using Angular OnPush strategy - 60 FPS under high data load",
     "Architected a rail asset management backend serving 170K+ assets with sub-second real-time updates at Nagarro",
   ],
   stats: [
-    { value: "3+",    label: "Years experience" },
+    { value: "4+",    label: "Years experience" },
     { value: "40%",   label: "Latency cut" },
     { value: "385+",  label: "DSA problems" },
   ],
@@ -440,8 +440,9 @@ export const projects = [
 export const companyLogos = [
   { name: "SAP Labs", src: "/images/logos/sap-logo.png" },
   { name: "Nagarro", src: "/images/logos/nagarro-logo.png" },
+  { name: "Kendriya Vidyalaya Sangathan (KVS)", src: "/images/logos/kvs-logo.png", scale: 1.28 },
   { name: "Coding Ninjas", src: "/images/logos/coding_ninjas_logo.png" },
-  { name: "FoodWagon", src: "/images/logos/Foodwagon-logo.png" },
+  { name: "FoodWagon", src: "/images/logos/Foodwagon-logo.png", scale: 1.24 },
 ];
 
 export const skills = {
@@ -455,11 +456,35 @@ export const skills = {
 
 export const experiences = [
   {
+    id: 6,
+    role: "Project Manager cum Full Stack Developer",
+    company: "Kendriya Vidyalaya Sangathan (KVS)",
+    companyFull:
+      "KVS AI Core Team (via MLGS Technologies) — under the Assistant Commissioner (IT)",
+    companyUrl: "https://kvsangathan.nic.in/",
+    period: "Jul 2026 - Present",
+    location: "New Delhi, India",
+    logo: "/images/logos/kvs-logo.png",
+    description:
+      "Working on-site at KVS (Kendriya Vidyalaya Sangathan) headquarters in New Delhi with the AI core team, under the Assistant Commissioner (IT). Employed by MLGS Technologies (hiring partner) and deployed to KVS. Serving as Project Manager cum Full Stack Developer - rn visitors into customers.g full-stg hands-on engineering with product and project direction for the organisation's AI initiatives.",
+    tech: ["Next.js", "Node.js", "PostgreSQL", "OpenAI APIs", "System Design", "Product Management"],
+    achievements: [
+      "Employed by MLGS Technologies (hiring partner) and deployed on-site to the KVS AI core team under the Assistant Commissioner (IT)",
+      "Building scalable web systems that drive results and turn visitors into customers.g full-stack engineering with product and project direction for KVS's AI initiatives",
+      "Driving full-stack development across the platform: architecture, APIs, and AI-powered features",
+    ],
+    metrics: [
+      { value: "PM + Dev",  label: "Dual mandate",         numeric: 2, suffix: "", float: false },
+      { value: "AI",        label: "Core team",             numeric: 0, suffix: "", float: false },
+      { value: "KVS",       label: "via MLGS Technologies", numeric: 0, suffix: "", float: false },
+    ],
+  },
+  {
     id: 1,
     role: "Independent Full-Stack Developer",
-    company: "Self-Employed",
-    companyFull: "Independent Full-Stack Developer (Remote)",
-    period: "Sept 2025 - Present",
+    company: "Freelance",
+    companyFull: "Freelance · Independent Full-Stack Developer (Remote)",
+    period: "Sept 2025 - Jul 2026",
     location: "Remote",
     logo: "",
     description:

@@ -153,7 +153,7 @@ export default async function OgImage() {
           {/* stats */}
           <div style={{ display: "flex", gap: 40 }}>
             {[
-              { value: "3+",   label: "Years exp"    },
+              { value: "4+",   label: "Years exp"    },
               { value: "40%",  label: "Latency cut"  },
               { value: dsaStat, label: "DSA solved"   },
             ].map(s => (

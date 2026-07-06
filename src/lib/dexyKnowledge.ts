@@ -65,6 +65,7 @@ const NOISE_KEYS = new Set([
   "logoUrl",
   "brandColor",
   "image",
+  "src", // diagram/logo image paths — no knowledge value, keeps captions clean
   "numeric",
   "suffix",
   "float",

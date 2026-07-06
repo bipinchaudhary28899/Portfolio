@@ -149,6 +149,14 @@ export function Experience() {
   const railRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [tailTop, setTailTop] = useState<number | null>(null);
 
+  /* The rail caps at the first 5 entries and scrolls for the rest. The
+     cut height is measured at runtime (item heights vary by theme), so
+     5 entries always show fully with a sliver of the 6th hinting more. */
+  const railWrapRef = useRef<HTMLDivElement>(null);
+  const VISIBLE_ROWS = 5;
+  const railScrolls = experiences.length > VISIBLE_ROWS;
+  const [railMaxH, setRailMaxH] = useState<number | undefined>(undefined);
+
   /* Desktop: one role selected at a time (tab/list-select). */
   const [selected, setSelected] = useState(0);
 
@@ -168,6 +176,19 @@ export function Experience() {
      tail points at it. Re-runs on selection, load, and resize. */
   useEffect(() => {
     const place = () => {
+      // Cap the rail to the first VISIBLE_ROWS entries (measured live).
+      const wrap = railWrapRef.current;
+      if (wrap && railScrolls) {
+        const first = wrap.children[0] as HTMLElement | undefined;
+        const sixth = wrap.children[VISIBLE_ROWS] as HTMLElement | undefined;
+        // Distance from the 1st to the (VISIBLE_ROWS+1)th row (offsetTop is
+        // relative to a shared offsetParent, so the diff cancels it out).
+        // +16px reveals a sliver of the next row so it reads as scrollable.
+        // Skip while the rail is display:none (mobile) — offsetTop is 0 then.
+        if (first && sixth && sixth.offsetTop > 0)
+          setRailMaxH(sixth.offsetTop - first.offsetTop + 16);
+      }
+
       const item = railRefs.current[selected];
       const panel = panelRef.current;
       if (!item || !panel) return;
@@ -179,8 +200,13 @@ export function Experience() {
     };
     place();
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [selected, loadingComplete]);
+    const wrap = railWrapRef.current;
+    wrap?.addEventListener("scroll", place); // keep the tail aligned while scrolling the rail
+    return () => {
+      window.removeEventListener("resize", place);
+      wrap?.removeEventListener("scroll", place);
+    };
+  }, [selected, loadingComplete, railScrolls]);
 
   useEffect(() => {
     if (!loadingComplete) return;
@@ -272,8 +298,16 @@ export function Experience() {
           style={{ gridTemplateColumns: "minmax(255px, 330px) 1fr" }}
           role="tablist" aria-label="Work experience">
 
-          {/* Left rail — company selector */}
-          <div className="flex flex-col gap-2.5">
+          {/* Left rail — company selector (caps at 5, scrolls beyond) */}
+          <div
+            ref={railWrapRef}
+            className={`flex flex-col gap-2.5${railScrolls ? " exp-rail-scroll" : ""}`}
+            style={
+              railScrolls
+                ? { maxHeight: railMaxH ?? 400, overflowY: "auto", paddingRight: 6 }
+                : undefined
+            }
+          >
             {experiences.map((exp, i) => {
               const active = selected === i;
               return (
@@ -303,6 +337,12 @@ export function Experience() {
               );
             })}
           </div>
+          <style>{`
+            .exp-rail-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+            .exp-rail-scroll::-webkit-scrollbar { width: 6px; }
+            .exp-rail-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+            .exp-rail-scroll::-webkit-scrollbar-track { background: transparent; }
+          `}</style>
 
           {/* Right detail panel — iMessage-style bubble. The tail (left edge)
               slides vertically to point at the selected company tab. */}

@@ -9,7 +9,7 @@
 ═══════════════════════════════════════════════════════════════ */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Bot, Send, X, Sparkles } from "lucide-react";
+import { Bot, Send, X, Sparkles, Volume2, VolumeX, Square } from "lucide-react";
 import { personalInfo } from "@/data/portfolio";
 import { useCloseOnBack } from "@/hooks/useCloseOnBack";
 
@@ -57,6 +57,26 @@ function splitSuggestions(text: string): { body: string; suggestions: string[] }
   return { body, suggestions };
 }
 
+/* Strip markdown so the speech engine reads clean prose instead of
+   literal asterisks, backticks, brackets and URLs. */
+function stripMarkdown(t: string): string {
+  return t
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // [label](url) -> label
+    .replace(/`([^`]+)`/g, "$1")             // `code`
+    .replace(/\*\*([^*]+)\*\*/g, "$1")       // **bold**
+    .replace(/\*([^*]+)\*/g, "$1")           // *italic*
+    .replace(/_([^_]+)_/g, "$1")             // _italic_
+    .replace(/^#{1,6}\s+/gm, "")             // # headings
+    .replace(/^\s*[-*•]\s+/gm, "")           // bullet markers
+    .replace(/^\s*\d+[.)]\s+/gm, "")         // numbered markers
+    .replace(/\n{2,}/g, ". ")                // paragraph break -> pause
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const ttsAvailable = () =>
+  typeof window !== "undefined" && "speechSynthesis" in window;
+
 export function DexyAssistant() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -64,6 +84,129 @@ export function DexyAssistant() {
     { role: "assistant", content: GREETING },
   ]);
   const [loading, setLoading] = useState(false);
+
+  /* ── Voice / text-to-speech ── */
+  const [voiceOn, setVoiceOn] = useState(true);
+  const [speaking, setSpeaking] = useState(false);
+  const voiceOnRef = useRef(true);
+  const spokenLenRef = useRef(0);
+  const voiceRef = useRef<SpeechSynthesisVoice | null>(null);
+
+  useEffect(() => {
+    voiceOnRef.current = voiceOn;
+  }, [voiceOn]);
+
+  /* Restore the visitor's saved voice preference. Done in an effect
+     (not a lazy initializer) to keep SSR output stable and avoid a
+     hydration mismatch on the toggle icon. */
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const saved = localStorage.getItem("dexy-voice");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing UI from persisted preference
+    if (saved !== null) setVoiceOn(saved === "1");
+  }, []);
+
+  /* Pick a natural English voice once the list is populated. */
+  useEffect(() => {
+    if (!ttsAvailable()) return;
+    const load = () => {
+      const voices = window.speechSynthesis.getVoices();
+      voiceRef.current =
+        voices.find(
+          (v) =>
+            /^en[-_]?(us|gb)/i.test(v.lang) &&
+            /google|natural|samantha|daniel|aria|jenny/i.test(v.name),
+        ) ||
+        voices.find((v) => v.lang?.toLowerCase().startsWith("en")) ||
+        voices[0] ||
+        null;
+    };
+    load();
+    window.speechSynthesis.addEventListener("voiceschanged", load);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", load);
+  }, []);
+
+  const stopSpeaking = useCallback(() => {
+    if (ttsAvailable()) window.speechSynthesis.cancel();
+    setSpeaking(false);
+  }, []);
+
+  /* Speak one chunk (Chrome truncates long utterances, so callers
+     should pass sentence-sized pieces). */
+  const speakChunk = useCallback((chunk: string) => {
+    if (!ttsAvailable() || !chunk.trim()) return;
+    const u = new SpeechSynthesisUtterance(chunk.trim());
+    if (voiceRef.current) u.voice = voiceRef.current;
+    u.rate = 1.02;
+    u.pitch = 1;
+    u.onstart = () => setSpeaking(true);
+    const settle = () => {
+      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending)
+        setSpeaking(false);
+    };
+    u.onend = settle;
+    u.onerror = settle;
+    window.speechSynthesis.speak(u);
+  }, []);
+
+  /* Progressive: enqueue any newly-completed sentences as the answer
+     streams in. With flush=true, speak whatever remains. */
+  const enqueueSpeech = useCallback(
+    (rawFull: string, flush = false) => {
+      if (!voiceOnRef.current || !ttsAvailable()) return;
+      const clean = stripMarkdown(splitSuggestions(rawFull).body);
+      const pending = clean.slice(spokenLenRef.current);
+      if (!pending.trim()) return;
+      if (flush) {
+        speakChunk(pending);
+        spokenLenRef.current = clean.length;
+        return;
+      }
+      const re = /[.!?…](?:["'")\]]+)?\s/g;
+      let lastEnd = -1;
+      while (re.exec(pending) !== null) lastEnd = re.lastIndex;
+      if (lastEnd > 0) {
+        speakChunk(pending.slice(0, lastEnd));
+        spokenLenRef.current += lastEnd;
+      }
+    },
+    [speakChunk],
+  );
+
+  /* Replay a full assistant message on demand (works even when
+     autoplay voice is toggled off, since it's an explicit click). */
+  const speakMessage = useCallback(
+    (raw: string) => {
+      if (!ttsAvailable()) return;
+      window.speechSynthesis.cancel();
+      const clean = stripMarkdown(splitSuggestions(raw).body);
+      const chunks = clean.match(/[^.!?…]+[.!?…]*\s*/g) || [clean];
+      chunks.forEach((c) => speakChunk(c));
+    },
+    [speakChunk],
+  );
+
+  const toggleVoice = useCallback(() => {
+    setVoiceOn((v) => {
+      const nv = !v;
+      if (typeof window !== "undefined")
+        localStorage.setItem("dexy-voice", nv ? "1" : "0");
+      if (!nv && ttsAvailable()) window.speechSynthesis.cancel();
+      return nv;
+    });
+  }, []);
+
+  /* Stop speaking when the panel closes or the component unmounts. */
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- stopping the SpeechSynthesis API on close
+    if (!open) stopSpeaking();
+  }, [open, stopSpeaking]);
+  useEffect(
+    () => () => {
+      if (ttsAvailable()) window.speechSynthesis.cancel();
+    },
+    [],
+  );
   const [teaserIdx, setTeaserIdx] = useState(0);
   const [teaserReady, setTeaserReady] = useState(false);
   const [teaserDismissed, setTeaserDismissed] = useState(false);
@@ -108,6 +251,10 @@ export function DexyAssistant() {
       setInput("");
       setLoading(true);
 
+      /* Reset speech for the new answer. */
+      stopSpeaking();
+      spokenLenRef.current = 0;
+
       try {
         const res = await fetch("/api/dexy", {
           method: "POST",
@@ -132,7 +279,9 @@ export function DexyAssistant() {
             copy[copy.length - 1] = { role: "assistant", content: acc };
             return copy;
           });
+          enqueueSpeech(acc); // speak completed sentences as they arrive
         }
+        enqueueSpeech(acc, true); // speak the final trailing sentence
       } catch (e) {
         const message =
           e instanceof Error && e.message
@@ -147,7 +296,7 @@ export function DexyAssistant() {
         setLoading(false);
       }
     },
-    [messages, loading],
+    [messages, loading, stopSpeaking, enqueueSpeech],
   );
 
   /* Open the panel and immediately ask the given question. */
@@ -315,7 +464,87 @@ export function DexyAssistant() {
                 {personalInfo.firstName}&apos;s Portfolio Assistant
               </div>
             </div>
+
+            {/* Voice on/off toggle */}
+            <button
+              type="button"
+              onClick={toggleVoice}
+              aria-label={voiceOn ? "Turn voice off" : "Turn voice on"}
+              title={voiceOn ? "Voice on — answers are read aloud" : "Voice off — text only"}
+              style={{
+                marginLeft: "auto",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "2rem",
+                height: "2rem",
+                borderRadius: ".55rem",
+                border: "1px solid var(--border)",
+                background: voiceOn
+                  ? "color-mix(in srgb, var(--accent) 14%, transparent)"
+                  : "var(--card)",
+                color: voiceOn ? "var(--accent)" : "var(--muted)",
+                cursor: "pointer",
+                flexShrink: 0,
+                transition: "background .15s ease, color .15s ease",
+              }}
+            >
+              {voiceOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+            </button>
           </div>
+
+          {/* Speaking banner — prominent stop control */}
+          {speaking && (
+            <button
+              type="button"
+              onClick={stopSpeaking}
+              aria-label="Stop speaking"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: ".5rem",
+                width: "100%",
+                padding: ".5rem 1rem",
+                border: "none",
+                borderBottom: "1px solid var(--border)",
+                background: "color-mix(in srgb, var(--accent) 12%, transparent)",
+                color: "var(--accent)",
+                fontSize: ".8rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              <span style={{ display: "inline-flex", gap: ".18rem", alignItems: "center" }}>
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    style={{
+                      width: ".18rem",
+                      height: ".7rem",
+                      borderRadius: "9999px",
+                      background: "var(--accent)",
+                      animation: "dexy-eq 1s infinite ease-in-out",
+                      animationDelay: `${i * 0.16}s`,
+                    }}
+                  />
+                ))}
+              </span>
+              <span style={{ flex: 1, textAlign: "left" }}>Speaking…</span>
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: ".3rem",
+                  padding: ".2rem .5rem",
+                  borderRadius: ".4rem",
+                  border: "1px solid var(--accent)",
+                }}
+              >
+                <Square size={11} fill="currentColor" /> Stop
+              </span>
+              <style>{`@keyframes dexy-eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}`}</style>
+            </button>
+          )}
 
           {/* messages */}
           <div
@@ -335,6 +564,9 @@ export function DexyAssistant() {
               const { body, suggestions } =
                 m.role === "assistant" ? splitSuggestions(m.content) : { body: m.content, suggestions: [] };
               const isStreamingEmpty = m.role === "assistant" && !m.content && loading;
+              const isLast = i === messages.length - 1;
+              const showReplay =
+                m.role === "assistant" && !!m.content && !(isLast && loading);
               return (
                 <div key={i} style={{ display: "flex", flexDirection: "column", gap: ".4rem" }}>
                   <div
@@ -360,6 +592,40 @@ export function DexyAssistant() {
                       <DexyMarkdown text={body} />
                     )}
                   </div>
+
+                  {/* per-message listen / stop control */}
+                  {showReplay && ttsAvailable() && (
+                    <button
+                      type="button"
+                      onClick={() => (speaking ? stopSpeaking() : speakMessage(m.content))}
+                      aria-label={speaking ? "Stop speaking" : "Listen to this answer"}
+                      style={{
+                        alignSelf: "flex-start",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: ".3rem",
+                        padding: ".18rem .5rem",
+                        borderRadius: "9999px",
+                        border: "1px solid var(--border)",
+                        background: "transparent",
+                        color: "var(--muted)",
+                        fontSize: ".72rem",
+                        cursor: "pointer",
+                        transition: "color .15s ease, border-color .15s ease",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.color = "var(--accent)";
+                        e.currentTarget.style.borderColor = "var(--accent)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.color = "var(--muted)";
+                        e.currentTarget.style.borderColor = "var(--border)";
+                      }}
+                    >
+                      {speaking ? <Square size={11} fill="currentColor" /> : <Volume2 size={12} />}
+                      {speaking ? "Stop" : "Listen"}
+                    </button>
+                  )}
 
                   {/* suggestion chips */}
                   {suggestions.length > 0 && !loading && (
