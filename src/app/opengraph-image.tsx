@@ -7,7 +7,7 @@ export const contentType = "image/png";
 
 export default async function OgImage() {
   // Fetch live LeetCode count; fall back to static value on failure
-  let dsaStat = "385+";
+  let dsaStat = "500+";
   try {
     const res = await fetch("https://leetcode.com/graphql/", {
       method:  "POST",

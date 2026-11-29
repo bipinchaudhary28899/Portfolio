@@ -4,16 +4,17 @@ export const personalInfo = {
   lastName: "Chaudhary",
   role: "Full Stack AI Engineer",
   tagline: "Building scalable web systems that drive results and turn visitors into customers.",
-  bio: "M.Tech graduate from MNNIT Allahabad with 4+ years in the industry - including 10 months at SAP Labs and 2.5 years as a Full Stack Developer at Nagarro - I like building things that real users actually depend on. Full Stack AI Engineer with 4+ years of experience building scalable web systems across video streaming, enterprise analytics, and cloud-native applications. Improved video startup latency by 40% using HLS-based adaptive streaming, reduced database query latency by 30%, and enhanced UI performance by 20% through Angular rendering strategies. Strong in system design, distributed systems, and AI-powered features.",
+  bio: "Full Stack Engineer with 4+ years of experience designing and shipping production-grade applications, distributed backend systems and cloud-native products. Currently a Senior Software Engineer at KVS Headquarters, helping rebuild a 10-service multi-tenant education platform for 1,400+ schools and 1.4M+ students. Before that: freelance product work, SAP Labs and 2+ years as a Full Stack Developer at Nagarro. I've built geospatial real estate discovery systems, AI-powered data pipelines and scalable REST APIs, with strong expertise in Node.js, TypeScript, PostgreSQL, AWS, system design and end-to-end product engineering. M.Tech (CSE) from MNNIT Allahabad.",
   achievements: [
+    "One of ~8 engineers rebuilding KVS's Samagam platform - 10 TypeScript microservices serving 1.4M+ students and 56K+ staff",
+    "Cut authorisation calls per request from 17 to 1, and a permission check from 13.2 ms to 0.42 ms (~31× faster)",
     "Improved video playback startup time by 40% via serverless HLS adaptive streaming (S3 → Lambda → FFmpeg)",
-    "Enhanced frontend performance by 20% TBT reduction using Angular OnPush strategy - 60 FPS under high data load",
-    "Architected a rail asset management backend serving 170K+ assets with sub-second real-time updates at Nagarro",
+    "Reduced frontend TBT by 20% at Nagarro using Angular OnPush - 60 FPS on a platform managing 170K+ rail assets",
   ],
   stats: [
     { value: "4+",    label: "Years experience" },
-    { value: "40%",   label: "Latency cut" },
-    { value: "385+",  label: "DSA problems" },
+    { value: "1.4M+", label: "Students served" },
+    { value: "500+",  label: "DSA problems" },
   ],
   email: "bkumar28899@gmail.com",
   phone: "+91-8787230009",
@@ -21,7 +22,7 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/bipin-chaudhary-39781b152/",
   leetcode: "https://leetcode.com/u/bkumar28899/",
   resumeUrl: "/resume/resume.pdf",
-  location: "Bareilly, India",
+  location: "New Delhi, India",
 };
 
 export interface CaseStudy {
@@ -434,6 +435,64 @@ export const projects = [
       },
     ],
   },
+  {
+    id: 4,
+    title: "PinMyFlat",
+    description:
+      "A map-first real estate discovery platform for rentals. Instead of scrolling an endless list, renters see every flat pinned on a map and can rank listings by how far they are from their own home or office. Listings arrive from WhatsApp and OLX as messy free text and an LLM pipeline turns them into structured, searchable data. Ships as a Next.js web app and a React Native Android app with OTP sign-in and WhatsApp alerts.",
+    tech: ["Next.js", "Node.js", "PostgreSQL", "PostGIS", "Google Maps", "React Native", "OpenAI"],
+    liveUrl: "https://www.pinmyflat.in/",
+    githubUrl: "#",
+    image: "/images/PinMyFlat.png",
+    cardMetrics: [
+      { value: "500", label: "organic visitors" },
+      { value: "~3k", label: "page views" },
+      { value: "20", label: "images per listing" },
+    ],
+    caseStudy: {
+      origin:
+        "PinMyFlat started from a familiar frustration: finding a rented flat means scrolling long lists, then opening a map in another tab to work out how far each one actually is from where you need to be every day. I wanted a product where the map is the starting point and distance to your own destinations is the main way to rank.",
+      problem:
+        "Rental listings are scattered across WhatsApp groups and OLX as unstructured text, with no reliable way to filter by BHK, furnishing or price, and no way to rank them by commute. Renters need a single catalog, structured enough to filter, and ranked by proximity to the places that matter to them.",
+      decisions: [
+        {
+          title: "PostgreSQL + PostGIS for proximity ranking",
+          detail:
+            "Listings are stored with their coordinates in PostGIS, so filtering and ranking by distance to a user-defined destination happens in the database alongside the usual BHK, furnishing and price filters, rather than in application code.",
+        },
+        {
+          title: "LLM-powered listing ingestion",
+          detail:
+            "Property descriptions from WhatsApp and OLX are converted by an LLM into structured JSON, automating attribute extraction and catalog creation instead of relying on manual data entry.",
+        },
+        {
+          title: "Web and Android from day one",
+          detail:
+            "The MVP shipped as both a Next.js web app and a React Native Android app, with map-based location pinning, up to 20 images per listing, OTP authentication and WhatsApp alerts.",
+        },
+      ],
+      challenges: [
+        {
+          title: "Turning free text into a filterable catalog",
+          detail:
+            "Listings posted on WhatsApp and OLX follow no format. The ingestion pipeline had to extract consistent attributes (BHK, furnishing, rent, location) from them so every listing could be filtered and pinned on the map.",
+        },
+        {
+          title: "Validating demand before scaling",
+          detail:
+            "Rather than build ahead of demand, the MVP launched on web and Android to test whether renters wanted a map-first experience - and reached 500 visitors and ~3k page views from organic discovery alone.",
+        },
+      ],
+      metrics: [
+        { value: "500", label: "Organic visitors", detail: "From organic discovery alone after launching the MVP on web and Android." },
+        { value: "~3k", label: "Page views", detail: "Early product-demand signal with no paid acquisition." },
+        { value: "20", label: "Images per listing", detail: "Upload support for up to 20 photos on every listing." },
+        { value: "2", label: "Platforms", detail: "Next.js web app and React Native Android app." },
+      ],
+      architecture:
+        "WhatsApp / OLX listings → LLM ingestion → structured JSON → PostgreSQL + PostGIS\n\nNext.js web + React Native Android → Node.js API → PostGIS proximity ranking → Google Maps\n\nAuth: OTP sign-in · Alerts: WhatsApp",
+    } satisfies CaseStudy,
+  },
 ];
 
 /* Logos of companies/teams worked with - used by the motion marquee. */
@@ -448,58 +507,61 @@ export const companyLogos = [
 export const skills = {
   "Languages": ["TypeScript", "JavaScript", "C++", "Java", "SQL"],
   "Core Concepts": ["Data Structures & Algorithms", "System Design", "OOP", "Concurrency", "Caching", "Distributed Systems", "REST APIs"],
-  "Frontend": ["Angular", "React", "Next.js", "HTML5 / CSS3", "Tailwind CSS"],
-  "Backend": ["Node.js", "Express", "REST APIs", "CI/CD", "Docker", "Git"],
-  "AI / ML": ["OpenAI APIs", "Whisper (ASR)", "HuggingFace Transformers", "RAG", "Vector Embeddings"],
-  "Cloud & Databases": ["AWS (S3, Lambda, CloudFront)", "SAP BTP", "SAP HANA", "MongoDB", "Redis", "PostgreSQL"],
+  "Frontend": ["Angular", "React", "Next.js", "React Native", "HTML5 / CSS3", "Tailwind CSS"],
+  "Backend": ["Node.js", "Express", "Prisma", "Microservices", "RBAC", "Multi-tenancy", "REST APIs", "Server-Sent Events", "CI/CD", "Docker", "Git"],
+  "AI / ML": ["OpenAI APIs", "LLM Integration", "Whisper (ASR)", "HuggingFace Transformers", "RAG", "Vector Embeddings"],
+  "Cloud & Databases": ["AWS (S3, Lambda, CloudFront, EC2, Load Balancing, Monitoring)", "SAP BTP", "SAP HANA", "PostgreSQL", "PostGIS", "MongoDB", "Redis"],
+  "Integrations": ["Google Maps APIs", "WhatsApp Business API", "OTP Authentication"],
 };
 
 export const experiences = [
   {
     id: 6,
-    role: "Project Manager cum Full Stack Developer",
+    role: "Senior Software Engineer",
     company: "Kendriya Vidyalaya Sangathan (KVS)",
     companyFull:
-      "KVS AI Core Team (via MLGS Technologies) — under the Assistant Commissioner (IT)",
+      "KVS Headquarters (via MLGS Technologies) — reporting to the Assistant Commissioner (IT)",
     companyUrl: "https://kvsangathan.nic.in/",
     period: "Jul 2026 - Present",
     location: "New Delhi, India",
     logo: "/images/logos/kvs-logo.png",
     description:
-      "Working on-site at KVS (Kendriya Vidyalaya Sangathan) headquarters in New Delhi with the AI core team, under the Assistant Commissioner (IT). Employed by MLGS Technologies (hiring partner) and deployed to KVS. Serving as Project Manager cum Full Stack Developer - rn visitors into customers.g full-stg hands-on engineering with product and project direction for the organisation's AI initiatives.",
-    tech: ["Next.js", "Node.js", "PostgreSQL", "OpenAI APIs", "System Design", "Product Management"],
+      "One of ~8 engineers rebuilding Samagam, KVS's education platform for 1,400+ schools, 1.4M+ students and 56K+ staff, as a multi-tenant system of 10 TypeScript microservices (Node.js, Express) behind an API gateway (Next.js 15, Tailwind CSS, PostgreSQL, Prisma). Employed through MLGS Technologies, reporting to the Assistant Commissioner (IT KVS). I own the Helpdesk and PM SHRI services end to end and build platform features across RBAC, delegation and the control plane.",
+    tech: ["TypeScript", "Node.js", "Express", "Next.js 15", "PostgreSQL", "Prisma", "Microservices", "RBAC", "Server-Sent Events", "Tailwind CSS"],
     achievements: [
-      "Employed by MLGS Technologies (hiring partner) and deployed on-site to the KVS AI core team under the Assistant Commissioner (IT)",
-      "Building scalable web systems that drive results and turn visitors into customers.g full-stack engineering with product and project direction for KVS's AI initiatives",
-      "Driving full-stack development across the platform: architecture, APIs, and AI-powered features",
+      "Cut authorisation calls per request from 17 to 1 by batching permission checks across the Helpdesk service I own end to end - 39 REST APIs, a permission check on every action, and live ticket updates over Server-Sent Events backed by PostgreSQL LISTEN/NOTIFY, held to a 90% unit-test coverage gate",
+      "Own the PM SHRI (PM Schools for Rising India) service - 55 REST APIs porting v1's school-funding workflows (sanctions, expenditure, multi-stage branding approvals) with access scoped by school, converting amounts from lakhs to rupees during the move",
+      "Built delegation of duties (stand-ins picked by role rank, automatic hand-over from HR leave records) and section-group administrators on the platform's RBAC, with rules enforced in PostgreSQL (triggers, commit-time checks) and every policy a per-organisation setting, not code",
+      "Removed all command-line work from onboarding: the super admin now brings a new organisation or PostgreSQL server online entirely from the console, via live provisioning progress, in-console database server setup, and server and database analytics sampled every 5 minutes",
+      "Cut a per-request permission check from 13.2 ms to 0.42 ms (~31× faster) with a targeted index, and reduced each authorisation decision from 3 pooled connections to 1, while shipping schema changes to a shared 90 GB PostgreSQL database with a tested rollback for every migration",
     ],
     metrics: [
-      { value: "PM + Dev",  label: "Dual mandate",         numeric: 2, suffix: "", float: false },
-      { value: "AI",        label: "Core team",             numeric: 0, suffix: "", float: false },
-      { value: "KVS",       label: "via MLGS Technologies", numeric: 0, suffix: "", float: false },
+      { value: "1.4M+",  label: "Students served",        numeric: 1.4, suffix: "M+", float: true  },
+      { value: "17→1",   label: "Auth calls per request", numeric: 1,   suffix: "",   float: false },
+      { value: "~31×",   label: "Faster permission check", numeric: 31, suffix: "×",  float: false },
     ],
   },
   {
     id: 1,
-    role: "Independent Full-Stack Developer",
+    role: "Full-Stack Developer",
     company: "Freelance",
-    companyFull: "Freelance · Independent Full-Stack Developer (Remote)",
-    period: "Sept 2025 - Jul 2026",
+    companyFull: "Freelance · Full-Stack Developer (Remote)",
+    period: "Sept 2025 - Jun 2026",
     location: "Remote",
     logo: "",
     description:
-      "Built and deployed production-grade applications including a video streaming platform (StreamSphere) and a clinic management system (Chaudhry Dental Care) with real-world users. Designed end-to-end system architecture covering authentication, scheduling engines, caching strategies, and async workflows. Integrated third-party services - WhatsApp API and OpenAI - for real-time communication and AI-powered features.",
-    tech: ["Next.js", "Angular", "Node.js", "AWS", "MongoDB", "Redis", "PostgreSQL", "OpenAI", "WhatsApp API"],
+      "Designed, built and deployed ChaudharyDentalCare.com for a dental clinic (Next.js, Supabase PostgreSQL, Vercel), owning the architecture, database schema, deployment and ongoing support. Built passwordless WhatsApp OTP sign-in, a real-time scheduling engine and automated WhatsApp messaging for patients and clinic staff.",
+    tech: ["Next.js", "Supabase", "PostgreSQL", "Vercel", "WhatsApp Business API", "JWT", "Zod"],
     achievements: [
-      "Built StreamSphere - serverless HLS video platform reducing playback startup latency by 40%",
-      "Built Chaudhary Dental Care - full-stack clinic booking system with WhatsApp OTP and live queue management",
-      "Integrated OpenAI Whisper + GPT pipeline for AI-powered video content enrichment",
-      "Designed end-to-end system architecture: auth, scheduling engine, Redis caching, async workflows",
+      "Designed, built and deployed ChaudharyDentalCare.com - owning the architecture, database schema, deployment and ongoing support",
+      "Built passwordless sign-in with rate-limited WhatsApp OTP and JWT role-based access for patients and clinic staff, secured with PostgreSQL Row-Level Security and Zod input validation",
+      "Built a real-time scheduling engine that reconciles live bookings against clinic availability",
+      "Automated OTP, reminder and cancellation messages through the WhatsApp Business API and Vercel Cron",
     ],
     metrics: [
-      { value: "40%",  label: "Latency reduced",    numeric: 40,  suffix: "%",  float: false },
-      { value: "2",    label: "Products shipped",    numeric: 2,   suffix: "",   float: false },
-      { value: "5+",   label: "APIs integrated",     numeric: 5,   suffix: "+",  float: false },
+      { value: "1",     label: "Live clinic platform", numeric: 1, suffix: "",  float: false },
+      { value: "OTP",   label: "Passwordless sign-in", numeric: 0, suffix: "",  float: false },
+      { value: "RLS",   label: "Row-Level Security",   numeric: 0, suffix: "",  float: false },
     ],
   },
   {
@@ -512,18 +574,19 @@ export const experiences = [
     location: "Bengaluru, India",
     logo: "/images/logos/sap-logo.png",
     description:
-      "Performed functional and regression testing for SAP Business Application Studio (BAS), ensuring reliability of development workflows and platform features. Developed automated test scripts to convert manual test cases into repeatable validation pipelines. Validated database artifacts using SAP HANA Database Explorer and tested the HANA Vector Engine for correctness and stability.",
-    tech: ["SAP BAS", "SAP HANA", "SAP BTP", "Vector Engine", "SQL", "Test Automation"],
+      "Developed and enhanced 50+ SAP Business Application Studio (BAS) applications to validate new platform capabilities, developer workflows and backend integrations across SAP Business Technology Platform (BTP) services. Built automation for feature validation and regression coverage, evaluated database artifacts, and worked with SAP HANA Vector Engine capabilities.",
+    tech: ["SAP BAS", "SAP BTP", "SAP HANA", "Vector Engine", "SQL", "Test Automation"],
     achievements: [
-      "Performed functional & regression testing for SAP Business Application Studio (BAS)",
-      "Converted manual test cases into automated repeatable validation pipelines",
-      "Validated SAP HANA Vector Engine - correctness, performance, and stability testing",
-      "Worked within M.Tech iXp programme, gaining deep exposure to enterprise cloud platforms",
+      "Developed and enhanced 50+ SAP BAS applications to validate new platform capabilities, developer workflows and backend integrations across SAP BTP services",
+      "Reduced manual validation effort and sped up BAS release cycles by building 30+ automation scripts for feature validation and regression coverage",
+      "Evaluated and improved database artifacts across 100+ functional scenarios with engineering teams, contributing to production readiness",
+      "Validated SAP HANA Vector Engine REAL_VECTOR data types and cosine similarity operations through HANA Database Explorer",
+      "Accelerated feature stabilisation by resolving 60+ platform and backend issues - reproducing defects, finding root causes and giving teams actionable fixes",
     ],
     metrics: [
-      { value: "10mo",  label: "Duration",               numeric: 10,  suffix: "mo", float: false },
-      { value: "3",     label: "SAP products tested",    numeric: 3,   suffix: "",   float: false },
-      { value: "100+",  label: "Test cases automated",   numeric: 100, suffix: "+",  float: false },
+      { value: "50+",  label: "BAS apps built",       numeric: 50,  suffix: "+", float: false },
+      { value: "30+",  label: "Automation scripts",   numeric: 30,  suffix: "+", float: false },
+      { value: "60+",  label: "Issues resolved",      numeric: 60,  suffix: "+", float: false },
     ],
   },
   {
@@ -536,13 +599,13 @@ export const experiences = [
     location: "Remote",
     logo: "/images/logos/nagarro-logo.png",
     description:
-      "Improved frontend performance by 20% TBT reduction using Angular OnPush strategy and reusable component architecture, maintaining 60 FPS under high data load. Designed and developed scalable backend services for a rail asset management system managing 170K+ assets with sub-second real-time updates. Standardised CI/CD pipelines and unit testing (Jasmine), improving deployment speed by 15% and mentoring junior developers.",
-    tech: ["Angular", "TypeScript", "Node.js", "REST APIs", "CI/CD", "Jasmine", "Docker"],
+      "Full-stack development on an asset-inspection platform managing 170K+ rail assets. Reduced frontend Total Blocking Time by 20% with Angular OnPush change detection and reusable components while sustaining 60 FPS under high data load, cut database response time by 25% through SQL and stored-procedure tuning, and sped up deployments by 15% by standardising CI/CD pipelines.",
+    tech: ["Angular", "TypeScript", "Node.js", "SQL", "REST APIs", "CI/CD", "Jasmine"],
     achievements: [
-      "Reduced frontend TBT by 20% using Angular OnPush strategy - sustained 60 FPS under high data load",
-      "Architected backend for rail asset management system serving 170K+ assets with sub-second updates",
-      "Standardised CI/CD pipelines, improving deployment speed by 15%",
-      "Mentored junior developers and established unit testing culture with Jasmine",
+      "Reduced frontend Total Blocking Time by 20% while sustaining 60 FPS under high data load, using Angular OnPush change detection and reusable components",
+      "Sped up deployments by 15% by standardising CI/CD pipelines and adding Jasmine unit tests, and wrote the team's reference API documentation",
+      "Cut database response time by 25% across frequently used asset-inspection workflows by optimising SQL queries and stored procedures",
+      "Designed and delivered 7+ end-to-end inspection screens and integrated REST APIs for a platform managing 170K+ rail assets",
     ],
     metrics: [
       { value: "2.3yr",  label: "Tenure",            numeric: 2.3,  suffix: "yr",  float: true  },
@@ -630,7 +693,7 @@ export const education = [
     highlights: [
       "Graduated with 78.6% aggregate",
       "Built first full-stack projects during coursework",
-      "Solved 385+ DSA problems on LeetCode",
+      "Solved 500+ DSA problems on LeetCode",
     ],
   },
   {
@@ -665,9 +728,9 @@ export const codingPlatforms = [
     name: "LeetCode",
     handle: "bkumar28899",
     url: "https://leetcode.com/u/bkumar28899/",
-    stat: "385+",
+    stat: "500+",
     statLabel: "Problems Solved",
-    badge: "385+ Solved",
+    badge: "500+ Solved",
     color: "#FFA116",
     description: "Focus on arrays, dynamic programming, graphs, trees, and system design patterns.",
   },
