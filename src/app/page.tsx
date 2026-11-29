@@ -14,8 +14,6 @@ import { CodingPlatforms }        from "@/components/sections/CodingPlatforms";
 import { Certifications }         from "@/components/sections/Certifications";
 import { ContentLinks }           from "@/components/sections/ContentLinks";
 import { CompanyMarquee }         from "@/components/sections/CompanyMarquee";
-import { FreelanceBanner }        from "@/components/sections/FreelanceBanner";
-import { FreelanceServices }      from "@/components/sections/FreelanceServices";
 import { Contact }                from "@/components/sections/Contact";
 
 /* A soft, centered divider shown between two consecutive sections that
@@ -64,8 +62,6 @@ export default function Home() {
       <ContentLinks />
       <SectionDivider alt />
       <CompanyMarquee />
-      <FreelanceBanner />
-      <FreelanceServices />
       <Contact />
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { Download, Briefcase } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
@@ -125,18 +126,12 @@ export function Hero() {
             style={{ border: "1px solid var(--border)", color: "var(--fg)" }}>
             <Download size={14} /> View Resume
           </button>
-          <button
-            onClick={() => {
-              const el = document.getElementById("freelance");
-              if (el) {
-                const navH = (document.querySelector("header") as HTMLElement)?.offsetHeight ?? 64;
-                window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navH, behavior: "smooth" });
-              }
-            }}
+          <Link
+            href="/freelance"
             className="inline-flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-70"
             style={{ color: "var(--accent)" }}>
             Also available for freelance →
-          </button>
+          </Link>
         </div>
       </div>
 

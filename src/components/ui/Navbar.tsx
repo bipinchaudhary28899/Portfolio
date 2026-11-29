@@ -80,7 +80,12 @@ export function Navbar() {
       return;
     }
     const el = document.getElementById(href.slice(1));
-    if (!el) return;
+    if (!el) {
+      // Section anchors live on the home page - from a sub-page
+      // (e.g. /freelance), go home to that section instead.
+      if (window.location.pathname !== "/") window.location.href = `/${href}`;
+      return;
+    }
     // Always use the fixed bar height (h-16 = 64px), NOT offsetHeight —
     // offsetHeight includes the mobile dropdown while it's still animating
     // closed, which throws off the scroll target. The header is position:fixed

@@ -1341,5 +1341,5 @@ export const navMoreLinks = [
   { label: "Contributions", href: "#opensource" },
   { label: "Interviews",    href: "/interviews" },
   { label: "Blog",          href: "/blog" },
-  { label: "Hire Me",       href: "#freelance" },
+  { label: "Hire Me",       href: "/freelance" },
 ];
