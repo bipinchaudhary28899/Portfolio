@@ -1,6 +1,7 @@
 import { Hero }                   from "@/components/sections/Hero";
 import { About }                  from "@/components/sections/About";
 import { Experience }             from "@/components/sections/Experience";
+import { FreelanceWork }          from "@/components/sections/FreelanceWork";
 import { GitaTicker }             from "@/components/sections/GitaTicker";
 import { Projects }               from "@/components/sections/Projects";
 import { LaptopShowcase }         from "@/components/sections/LaptopShowcase";
@@ -44,6 +45,8 @@ export default function Home() {
       <About />
       <GitaTicker />
       <Experience />
+      <FreelanceWork />
+      <SectionDivider />
       <Projects />
       <LaptopShowcase />
       <SectionDivider />

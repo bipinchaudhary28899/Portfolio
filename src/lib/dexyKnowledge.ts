@@ -15,6 +15,7 @@ import {
   projects,
   skills,
   experiences,
+  freelanceWork,
   education,
   codingPlatforms,
   openSourceContributions,
@@ -98,6 +99,7 @@ export function buildKnowledgeContext(): string {
   parts.push(section("PERSONAL / RESUME SUMMARY", render(personalInfo)));
   parts.push(section("SKILLS", render(skills)));
   parts.push(section("EXPERIENCE", render(experiences)));
+  parts.push(section("FREELANCE WORK", render(freelanceWork)));
   parts.push(section("PROJECTS (with full case studies)", render(projects)));
   parts.push(section("EDUCATION", render(education)));
   parts.push(section("CERTIFICATIONS", render(certifications)));

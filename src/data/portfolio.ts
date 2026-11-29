@@ -542,29 +542,6 @@ export const experiences = [
     ],
   },
   {
-    id: 1,
-    role: "Full-Stack Developer",
-    company: "Freelance",
-    companyFull: "Freelance · Full-Stack Developer (Remote)",
-    period: "Sept 2025 - Jun 2026",
-    location: "Remote",
-    logo: "",
-    description:
-      "Designed, built and deployed ChaudharyDentalCare.com for a dental clinic (Next.js, Supabase PostgreSQL, Vercel), owning the architecture, database schema, deployment and ongoing support. Built passwordless WhatsApp OTP sign-in, a real-time scheduling engine and automated WhatsApp messaging for patients and clinic staff.",
-    tech: ["Next.js", "Supabase", "PostgreSQL", "Vercel", "WhatsApp Business API", "JWT", "Zod"],
-    achievements: [
-      "Designed, built and deployed ChaudharyDentalCare.com - owning the architecture, database schema, deployment and ongoing support",
-      "Built passwordless sign-in with rate-limited WhatsApp OTP and JWT role-based access for patients and clinic staff, secured with PostgreSQL Row-Level Security and Zod input validation",
-      "Built a real-time scheduling engine that reconciles live bookings against clinic availability",
-      "Automated OTP, reminder and cancellation messages through the WhatsApp Business API and Vercel Cron",
-    ],
-    metrics: [
-      { value: "1",     label: "Live clinic platform", numeric: 1, suffix: "",  float: false },
-      { value: "OTP",   label: "Passwordless sign-in", numeric: 0, suffix: "",  float: false },
-      { value: "RLS",   label: "Row-Level Security",   numeric: 0, suffix: "",  float: false },
-    ],
-  },
-  {
     id: 2,
     role: "Graduate Research Engineer",
     company: "SAP Labs",
@@ -659,6 +636,37 @@ export const experiences = [
       { value: "200+",  label: "Students mentored",  numeric: 200,  suffix: "+",  float: false },
       { value: "4mo",   label: "Duration",            numeric: 4,    suffix: "mo", float: false },
       { value: "7+",    label: "Topics covered",      numeric: 7,    suffix: "+",  float: false },
+    ],
+  },
+];
+
+/* Freelance engagements - shown in their own section, separate from
+   full-time roles in Work Experience. */
+export const freelanceWork = [
+  {
+    id: 1,
+    role: "Full-Stack Developer",
+    company: "Freelance",
+    companyFull: "Freelance · Full-Stack Developer (Remote)",
+    period: "Sept 2025 - Jun 2026",
+    location: "Remote",
+    logo: "",
+    clients: [
+      { name: "Chaudhary Dental Care", url: "https://www.chaudharydentalcare.com/", image: "/images/DentalCare.png" },
+    ],
+    description:
+      "Designed, built and deployed ChaudharyDentalCare.com for a dental clinic (Next.js, Supabase PostgreSQL, Vercel), owning the architecture, database schema, deployment and ongoing support. Built passwordless WhatsApp OTP sign-in, a real-time scheduling engine and automated WhatsApp messaging for patients and clinic staff.",
+    tech: ["Next.js", "Supabase", "PostgreSQL", "Vercel", "WhatsApp Business API", "JWT", "Zod"],
+    achievements: [
+      "Designed, built and deployed ChaudharyDentalCare.com - owning the architecture, database schema, deployment and ongoing support",
+      "Built passwordless sign-in with rate-limited WhatsApp OTP and JWT role-based access for patients and clinic staff, secured with PostgreSQL Row-Level Security and Zod input validation",
+      "Built a real-time scheduling engine that reconciles live bookings against clinic availability",
+      "Automated OTP, reminder and cancellation messages through the WhatsApp Business API and Vercel Cron",
+    ],
+    metrics: [
+      { value: "1",     label: "Live clinic platform", numeric: 1, suffix: "",  float: false },
+      { value: "OTP",   label: "Passwordless sign-in", numeric: 0, suffix: "",  float: false },
+      { value: "RLS",   label: "Row-Level Security",   numeric: 0, suffix: "",  float: false },
     ],
   },
 ];
@@ -1328,6 +1336,7 @@ export const navLinks = [
 ];
 
 export const navMoreLinks = [
+  { label: "Freelance",     href: "#freelance-work" },
   { label: "Education",     href: "#education" },
   { label: "Contributions", href: "#opensource" },
   { label: "Interviews",    href: "/interviews" },
