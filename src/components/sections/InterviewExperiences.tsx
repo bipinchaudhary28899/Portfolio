@@ -17,6 +17,7 @@ function resultLabel(result: InterviewExperience["result"]) {
     selected:          "Selected",
     rejected:          "Did not proceed",
     "internal-policy": "Did not proceed — internal re-interview policy",
+    awaiting:          "Awaiting result",
   };
   return map[result];
 }

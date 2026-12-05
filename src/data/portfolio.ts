@@ -982,7 +982,7 @@ export interface InterviewExperience {
   role:         string;
   appliedDate:  string;
   resultDate:   string;
-  result:       "selected" | "rejected" | "internal-policy";
+  result:       "selected" | "rejected" | "internal-policy" | "awaiting";
   logoUrl:      string;
   brandColor:   string;
   summary:      string;
@@ -994,6 +994,55 @@ export interface InterviewExperience {
 }
 
 export const interviewExperiences: InterviewExperience[] = [
+  {
+    id: 5,
+    company: "DiscvrAI",
+    role: "Full Stack Developer (Node.js / React)",
+    appliedDate: "December 2026",
+    resultDate: "December 2026",
+    result: "awaiting",
+    logoUrl: "https://logo.clearbit.com/discvr.ai",
+    brandColor: "#6366F1",
+    summary:
+      "A 20-minute technical round focused on practical backend engineering and system design with Node.js and Express, plus one authentication and one React performance question. It tested problem-solving and real-world trade-offs more than framework syntax.",
+    rounds: [
+      {
+        label: "Round 1 — Technical (Backend / System Design)",
+        type: "virtual",
+        date: "4th December 2026",
+        dsa: [],
+        behavioral: [
+          "Tell me about yourself — walk through professional experience and technical background",
+        ],
+        concepts: [
+          "Slow API: how to investigate, find the bottleneck, and optimise performance",
+          "Two APIs — one with long-running computation, one CPU-heavy: how to run both without hurting overall application performance",
+          "One million records: designing the API and fetching/displaying them on the frontend without loading everything at once",
+          "One million products, some sharing common properties and some with different attributes: database/API structure and optimising responses and retrieval",
+          "Real-time commenting: backend design, real-time communication, and handling many users commenting at the same time",
+          "Long-running file upload processing: should the user wait on a loader, how to move work to the background, and how to report processing status to the frontend",
+          "Worker architecture: what happens when a worker fails, how to redistribute its tasks, and what happens if the master fails",
+          "Authentication in Express.js: login, credential validation, token generation and management, auth middleware, logout and token invalidation",
+          "React page/component re-rendering repeatedly: identifying the cause, debugging, and preventing unnecessary re-renders",
+        ],
+        notes:
+          "On worker failures I described a master–worker setup: the master coordinates tasks, reassigns a failed worker's tasks to another available worker, and if the master itself fails another worker is promoted to take over orchestration.",
+      },
+    ],
+    whatWentWell: [
+      "Covered worker failure handling with a clear master–worker failover approach",
+    ],
+    challenges: [
+      "Ten open-ended design questions in 20 minutes — answers needed to be concise and structured",
+    ],
+    keyTakeaways: [
+      "Short backend rounds favour practical engineering judgement over framework syntax — think in bottlenecks, queues, and trade-offs",
+      "For long-running or CPU-heavy work, offload to background jobs or worker threads and expose status via polling, SSE, or WebSockets",
+      "Large datasets call for pagination (cursor-based where possible), indexing, and virtualised lists on the frontend",
+      "Know the full Express auth lifecycle end to end — including how tokens are revoked or expired on logout",
+      "For React re-render issues, start with the DevTools Profiler, then apply React.memo, useMemo, and useCallback and fix unnecessary state updates",
+    ],
+  },
   {
     id: 1,
     company: "Amazon",
