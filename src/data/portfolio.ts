@@ -997,7 +997,7 @@ export const interviewExperiences: InterviewExperience[] = [
   {
     id: 5,
     company: "DiscvrAI",
-    role: "Full Stack Developer (Node.js / React)",
+    role: "MERN Stack Developer",
     appliedDate: "December 2026",
     resultDate: "December 2026",
     result: "awaiting",
