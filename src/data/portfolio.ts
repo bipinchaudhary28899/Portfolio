@@ -995,6 +995,52 @@ export interface InterviewExperience {
 
 export const interviewExperiences: InterviewExperience[] = [
   {
+    id: 6,
+    company: "Zemoso Labs",
+    role: "Senior Software Engineer (Node Full Stack)",
+    appliedDate: "November 2026",
+    resultDate: "December 2026",
+    result: "awaiting",
+    logoUrl: "https://logo.clearbit.com/zemosolabs.com",
+    brandColor: "#0EA5E9",
+    summary:
+      "A full-stack technical round that moved from frontend fundamentals (HTML, CSS, responsive layouts, cross-browser debugging) to hands-on React and Node.js coding, then to microservice concepts: API gateways, RabbitMQ delivery guarantees and the circuit breaker pattern.",
+    rounds: [
+      {
+        label: "Round 1 — Technical (Full Stack)",
+        type: "virtual",
+        date: "16th December 2026",
+        dsa: [],
+        behavioral: [],
+        concepts: [
+          "HTML and CSS fundamentals",
+          "Responsive behaviour: how to implement it, and flexbox properties",
+          "A page that behaves differently across browsers: how to find the issue with browser DevTools",
+          "React: write a custom hook that fetches data from an API",
+          "Node.js: write a function that fetches a user and throws an error if the user isn't found",
+          "Microservices: what an API gateway is, why it matters, and what happens if it goes down",
+          "RabbitMQ: making sure a message is processed by only one consumer, with no retries",
+          "A service depending on a slow downstream service: how to keep it from dragging the system down (circuit breaker)",
+        ],
+        notes:
+          "The frontend and coding questions were straightforward. For the slow dependent service, the interviewer nudged me towards the circuit breaker pattern, and we discussed it from there.",
+      },
+    ],
+    whatWentWell: [
+      "Handled the frontend fundamentals, DevTools debugging and the React and Node.js coding questions comfortably",
+    ],
+    challenges: [
+      "Reaching for the circuit breaker pattern on my own for the slow-dependency question; I got there after a hint",
+    ],
+    keyTakeaways: [
+      "A data-fetching hook should handle loading and error states and cancel the request on unmount (AbortController)",
+      "In Node.js, throw typed errors (for example a 404 NotFoundError) and handle them in central Express error middleware",
+      "An API gateway is a single point of failure: run several stateless instances behind a load balancer with health checks",
+      "For at-most-once processing in RabbitMQ, ack on receipt or reject with requeue: false to a dead-letter queue, and add an idempotency key",
+      "Circuit breaker: time out slow calls, open after repeated failures and serve a fallback, then go half-open to test recovery (opossum in Node)",
+    ],
+  },
+  {
     id: 5,
     company: "DiscvrAI",
     role: "MERN Stack Developer",
