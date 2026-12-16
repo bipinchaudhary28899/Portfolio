@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "careerquest-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/bipinchaudhary/Desktop/careerquest", "run", "dev", "--", "--port", "3100"],
+      "port": 3100
     }
   ]
 }
