@@ -1073,7 +1073,7 @@ export const interviewExperiences: InterviewExperience[] = [
     logoUrl: "https://logo.clearbit.com/discvr.ai",
     brandColor: "#6366F1",
     summary:
-      "A 20-minute technical round focused on practical backend engineering and system design with Node.js and Express, plus one authentication and one React performance question. It tested problem-solving and real-world trade-offs more than framework syntax.",
+      "Two rounds. Round 1 was a 20-minute technical round on practical backend engineering and system design with Node.js and Express, plus one authentication and one React performance question. Round 2 was a 30-minute client interview built on scenario questions: request cancellation in React, idempotent retries for fund transfers, latency debugging, permission changes mid-session, and reviewing AI-written auth code.",
     rounds: [
       {
         label: "Round 1 — Technical (Backend / System Design)",
@@ -1097,12 +1097,34 @@ export const interviewExperiences: InterviewExperience[] = [
         notes:
           "On worker failures I described a master–worker setup: the master coordinates tasks, reassigns a failed worker's tasks to another available worker, and if the master itself fails another worker is promoted to take over orchestration.",
       },
+      {
+        label: "Round 2 — Client Interview (Scenarios & Engineering Judgement)",
+        type: "virtual",
+        date: "18th December 2026",
+        dsa: [],
+        behavioral: [
+          "How did you reduce 17 API calls to a single API call?",
+        ],
+        concepts: [
+          "React: what happens when a component unmounts while an API request is still in progress?",
+          "How would you handle multiple API requests triggered by rapid user input?",
+          "Service A calls Service B to start a fund transfer; B processes it but A times out. What happens if A retries?",
+          "A Prisma query takes 0.4 ms but the whole operation takes 2 seconds. How would you investigate?",
+          "An administrator revokes a permission while another user is actively using the app. What should happen?",
+          "What should happen when an administrator changes the school associated with a user?",
+          "If an AI agent implements authentication only on the frontend, would you let that code ship?",
+        ],
+        notes:
+          "A 30-minute client round where a DiscvrAI team member introduced me and handed over to the client's interviewer. Every question was a real-world scenario rather than a definition, and several came straight from my own projects, so explaining what I built and why mattered most.",
+      },
     ],
     whatWentWell: [
       "Covered worker failure handling with a clear master–worker failover approach",
+      "Client round went well: answered the scenario questions on retries, cancellation, permissions and AI-written auth with concrete trade-offs",
     ],
     challenges: [
       "Ten open-ended design questions in 20 minutes — answers needed to be concise and structured",
+      "The client round went deep on correctness under failure (timeouts, retries, stale permissions), not just the happy path",
     ],
     keyTakeaways: [
       "Short backend rounds favour practical engineering judgement over framework syntax — think in bottlenecks, queues, and trade-offs",
@@ -1110,6 +1132,14 @@ export const interviewExperiences: InterviewExperience[] = [
       "Large datasets call for pagination (cursor-based where possible), indexing, and virtualised lists on the frontend",
       "Know the full Express auth lifecycle end to end — including how tokens are revoked or expired on logout",
       "For React re-render issues, start with the DevTools Profiler, then apply React.memo, useMemo, and useCallback and fix unnecessary state updates",
+      "Unmount during a request: abort it with an AbortController in the useEffect cleanup (or let React Query cancel it) so a late response never sets state on an unmounted component",
+      "Rapid input: debounce the input, cancel the previous request when a new one starts, and ignore out-of-order responses so only the latest result is shown",
+      "Fund-transfer retries: a blind retry can move money twice. Send an idempotency key with the request; Service B stores it with the result and returns the same result for a repeat",
+      "0.4 ms query but 2 s overall: trace the whole request (timestamps or APM spans) and look outside the query: connection pool waits, cold starts, N+1 loops of queries, serialisation, network hops and external calls",
+      "Many calls into one: an aggregate (backend-for-frontend) endpoint or a batched query that returns everything the screen needs in one response, with server-side joins instead of client-side waterfalls",
+      "Revoked permission: always enforce permissions on the server for every request, keep access tokens short-lived, and invalidate the session or push an update so the UI drops the feature at once",
+      "Changing a user's school: re-scope their access to the new school's data straight away, invalidate cached sessions and tokens, and keep an audit trail; past records stay tied to the old school",
+      "Frontend-only authentication must not ship: anyone can call the API directly, so authentication and authorisation have to be enforced on the backend, and AI-written code gets the same review as any other",
     ],
   },
   {
