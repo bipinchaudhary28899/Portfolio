@@ -1004,7 +1004,7 @@ export const interviewExperiences: InterviewExperience[] = [
     logoUrl: "https://logo.clearbit.com/zemosolabs.com",
     brandColor: "#0EA5E9",
     summary:
-      "A full-stack technical round that moved from frontend fundamentals (HTML, CSS, responsive layouts, cross-browser debugging) to hands-on React and Node.js coding, then to microservice concepts: API gateways, RabbitMQ delivery guarantees and the circuit breaker pattern.",
+      "Two technical rounds. Round 1 moved from frontend fundamentals (HTML, CSS, responsive layouts, cross-browser debugging) to hands-on React and Node.js coding, then to microservice concepts: API gateways, RabbitMQ delivery guarantees and the circuit breaker pattern. Round 2 covered an async retry helper in JavaScript, a Spotify database design with the SQL vs NoSQL trade-off, and two DSA problems (Valid Parentheses and 3Sum).",
     rounds: [
       {
         label: "Round 1 — Technical (Full Stack)",
@@ -1025,9 +1025,27 @@ export const interviewExperiences: InterviewExperience[] = [
         notes:
           "The frontend and coding questions were straightforward. For the slow dependent service, the interviewer nudged me towards the circuit breaker pattern, and we discussed it from there.",
       },
+      {
+        label: "Round 2 — Technical (JavaScript, DB Design, DSA)",
+        type: "virtual",
+        date: "19th December 2026",
+        dsa: [
+          "Valid Parentheses — check whether a string of (), {} and [] is balanced (LeetCode 20)",
+          "3Sum — find all unique triplets in an array that sum to zero (LeetCode 15)",
+        ],
+        behavioral: [],
+        concepts: [
+          "JavaScript: write an async retry(fn, maxRetries) that resolves on the first success and rejects once the retries run out",
+          "Database design: design the schema for Spotify",
+          "SQL vs NoSQL: which would you choose for Spotify, and why?",
+        ],
+        notes:
+          "Five questions in all, and I solved all of them. The round mixed practical JavaScript, data modelling and classic DSA, so explaining trade-offs out loud mattered as much as the code.",
+      },
     ],
     whatWentWell: [
       "Handled the frontend fundamentals, DevTools debugging and the React and Node.js coding questions comfortably",
+      "Solved all five Round 2 questions: the async retry helper, the Spotify schema, the SQL vs NoSQL reasoning, Valid Parentheses and 3Sum",
     ],
     challenges: [
       "Reaching for the circuit breaker pattern on my own for the slow-dependency question; I got there after a hint",
@@ -1038,6 +1056,11 @@ export const interviewExperiences: InterviewExperience[] = [
       "An API gateway is a single point of failure: run several stateless instances behind a load balancer with health checks",
       "For at-most-once processing in RabbitMQ, ack on receipt or reject with requeue: false to a dead-letter queue, and add an idempotency key",
       "Circuit breaker: time out slow calls, open after repeated failures and serve a fallback, then go half-open to test recovery (opossum in Node)",
+      "Async retry: loop with try/await, rethrow the last error once attempts run out, and mention exponential backoff with jitter as the production version",
+      "Spotify schema: users, artists, albums, tracks, playlists, plus join tables for playlist_tracks, album/track artists, follows and likes; a listening-history table for plays",
+      "SQL vs NoSQL for Spotify: relational for the core catalogue, users and playlists (consistency and joins); NoSQL or wide-column stores for high-volume play history and recommendations",
+      "Valid Parentheses: push opening brackets on a stack and pop on a matching closer; the string is valid only if the stack ends empty (O(n))",
+      "3Sum: sort, fix one number, then move two pointers inward and skip duplicates (O(n²))",
     ],
   },
   {
